@@ -1,0 +1,17 @@
+.product-card {
+    border: 1px solid var(--primary-color);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-card__img {
+    width: 100%;
+    height: auto;
+}
+
+.product-card__add:hover {
+    background: var(--secondary-color);
+    color: var(--bg-color);
+}

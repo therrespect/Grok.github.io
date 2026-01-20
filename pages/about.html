@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас - Хлеб & Творчество</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components/header.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loader">Загрузка...</div>
+    <header class="header">
+        <!-- Same -->
+        <div class="header__container">
+            <div class="header__logo">Хлеб & Творчество</div>
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__dark-mode-toggle">🌙</button>
+                <a href="cart.html" class="header__cart">Корзина (0)</a>
+            </div>
+            <button class="header__burger">☰</button>
+        </div>
+    </header>
+    <main class="main">
+        <section class="about">
+            <h1>О нас</h1>
+            <div class="about__timeline">
+                <div class="timeline__item" data-year="2010">Основание пекарни</div>
+                <div class="timeline__item" data-year="2015">Расширение ассортимента</div>
+                <div class="timeline__item" data-year="2020">Открытие онлайн-магазина</div>
+            </div>
+<div class="about__team">
+    <h2>Наша команда</h2>
+    <div class="team__grid">
+        <div class="team__card">
+            <img src="https://via.placeholder.com/200?text=Пекарь+1" alt="Team 1" loading="lazy"> <!-- Замени на реальное, напр. из поиска людей в пекарне -->
+            <p>Пекарь 1</p>
+        </div>
+        <div class="team__card">
+            <img src="https://via.placeholder.com/200?text=Пекарь+2" alt="Team 2" loading="lazy">
+            <p>Пекарь 2</p>
+        </div>
+        <div class="team__card">
+            <img src="https://via.placeholder.com/200?text=Пекарь+3" alt="Team 3" loading="lazy">
+            <p>Пекарь 3</p>
+        </div>
+    </div>
+</div>
+            <div class="about__map">
+                <iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <!-- Same -->
+        <div class="footer__container">
+            <p>&copy; 2026 Хлеб & Творчество</p>
+        </div>
+    </footer>
+    <!-- Старый лоадер остаётся: <div class="loader">Загрузка...</div> -->
+
+<!-- Новый встроенный скрипт для лоадера (добавьте в конец <body>) -->
+<script>
+  // Функция для скрытия лоадера с анимацией
+  function hideLoader() {
+    const loader = document.querySelector('.loader');
+    if (loader) {
+      loader.style.opacity = '0'; // Fade out
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 500); // После анимации (0.5s)
+    }
+  }
+
+  // Скрываем после DOM готов (быстрее load)
+  document.addEventListener('DOMContentLoaded', hideLoader);
+
+  // Fallback: если не сработало, спрячем через 5 сек
+  setTimeout(hideLoader, 5000);
+</script>
+
+<!-- Затем ваш старый <script type="module" src="js/main.js"></script> или ../js/main.js -->
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - Хлеб & Творчество</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components/header.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/components/product-card.css">
+    <link rel="stylesheet" href="../css/components/modal.css">
+    <link rel="stylesheet" href="../css/components/cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loader">Загрузка...</div>
+    <header class="header">
+        <!-- Same as index.html header -->
+        <div class="header__container">
+            <div class="header__logo">Хлеб & Творчество</div>
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__dark-mode-toggle">🌙</button>
+                <a href="cart.html" class="header__cart">Корзина (0)</a>
+            </div>
+            <button class="header__burger">☰</button>
+        </div>
+    </header>
+    <main class="main">
+        <section class="catalog">
+            <h1>Каталог</h1>
+            <div class="catalog__filters">
+                <select class="catalog__category">
+                    <option value="">Все категории</option>
+                    <option value="bread">Хлеб</option>
+                    <option value="pastry">Выпечка</option>
+                    <option value="cake">Торты</option>
+                    <option value="drink">Напитки</option>
+                </select>
+                <select class="catalog__allergen">
+                    <option value="">Без аллергенов</option>
+                    <option value="gluten-free">Без глютена</option>
+                    <option value="lactose-free">Без лактозы</option>
+                    <option value="vegan">Веганские</option>
+                </select>
+                <input type="text" class="catalog__search" placeholder="Поиск по названию">
+                <select class="catalog__sort">
+                    <option value="price-asc">По цене (возр.)</option>
+                    <option value="price-desc">По цене (убыв.)</option>
+                    <option value="popular">По популярности</option>
+                    <option value="new">По новизне</option>
+                </select>
+            </div>
+            <div class="catalog__grid"></div>
+            <button class="catalog__load-more">Загрузить ещё</button>
+        </section>
+    </main>
+    <footer class="footer">
+        <!-- Same as index.html footer -->
+        <div class="footer__container">
+            <p>&copy; 2026 Хлеб & Творчество</p>
+        </div>
+    </footer>
+    <div class="modal" id="quick-view"></div>
+    <div class="toast"></div>
+    <!-- Старый лоадер остаётся: <div class="loader">Загрузка...</div> -->
+
+<!-- Новый встроенный скрипт для лоадера (добавьте в конец <body>) -->
+<script>
+  // Функция для скрытия лоадера с анимацией
+  function hideLoader() {
+    const loader = document.querySelector('.loader');
+    if (loader) {
+      loader.style.opacity = '0'; // Fade out
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 500); // После анимации (0.5s)
+    }
+  }
+
+  // Скрываем после DOM готов (быстрее load)
+  document.addEventListener('DOMContentLoaded', hideLoader);
+
+  // Fallback: если не сработало, спрячем через 5 сек
+  setTimeout(hideLoader, 5000);
+</script>
+
+<!-- Затем ваш старый <script type="module" src="js/main.js"></script> или ../js/main.js -->
+</body>
+</html>

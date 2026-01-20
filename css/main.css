@@ -1,0 +1,103 @@
+:root {
+    --primary-color: #f5deb3;
+    --secondary-color: #8b4513;
+    --text-color: #333;
+    --bg-color: #fff;
+    --font-family: 'Roboto', sans-serif;
+}
+
+body.dark {
+    --primary-color: #8b4513;
+    --secondary-color: #f5deb3;
+    --text-color: #fff;
+    --bg-color: #333;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    padding: 20px;
+}
+
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color); /* Из ваших переменных */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.5s ease-out; /* Для fade-out */
+  opacity: 1; /* Начальное состояние */
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    background: var(--primary-color);
+}
+
+.hero__title.animate {
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hits__grid, .catalog__grid, .instagram__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.reviews__slider {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.reviews__item {
+    min-width: 100%;
+    transition: transform 0.5s;
+}
+
+@media (max-width: 320px) {
+    .main {
+        padding: 10px;
+    }
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: green;
+    color: white;
+    padding: 10px;
+    display: none;
+}
+
+.product-card__img {
+    width: 100%;
+    height: 200px; /* Фиксированная высота для uniformity */
+    object-fit: cover; /* Чтобы не растягивалось */
+    transition: transform 0.3s; /* Zoom on hover */
+}
+
+.product-card:hover .product-card__img {
+    transform: scale(1.05);
+}

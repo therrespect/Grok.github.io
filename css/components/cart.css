@@ -1,0 +1,22 @@
+.cart__items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart__quantity {
+    display: flex;
+    gap: 5px;
+}
+
+.cart__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

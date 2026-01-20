@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хлеб & Творчество</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/product-card.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/components/cart.css">
+    <!-- Google Fonts example -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="loader">Загрузка...</div>
+    <header class="header">
+        <div class="header__container">
+            <div class="header__logo">Хлеб & Творчество</div>
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="pages/catalog.html">Каталог</a></li>
+                    <li><a href="pages/cart.html">Корзина</a></li>
+                    <li><a href="pages/about.html">О нас</a></li>
+                    <li><a href="pages/contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__dark-mode-toggle">🌙</button>
+                <a href="pages/cart.html" class="header__cart">Корзина (0)</a>
+            </div>
+            <button class="header__burger">☰</button>
+        </div>
+    </header>
+    <main class="main">
+        <section class="hero">
+            <h1 class="hero__title animate">Добро пожаловать в Хлеб & Творчество!</h1>
+            <button class="hero__cta">Перейти в каталог</button>
+        </section>
+        <section class="hits">
+            <h2>Хиты недели</h2>
+            <div class="hits__grid"></div>
+        </section>
+        <section class="reviews">
+            <h2>Отзывы</h2>
+            <div class="reviews__slider">
+                <!-- Slider items will be added via JS -->
+            </div>
+            <button class="reviews__prev">◀</button>
+            <button class="reviews__next">▶</button>
+        </section>
+        <section class="instagram">
+    <h2>Инстаграм-лента</h2>
+    <div class="instagram__grid">
+        <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3806895009266719926" alt="Insta 1" loading="lazy">
+        <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3806895009467999387" alt="Insta 2" loading="lazy">
+        <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3717290669426624959" alt="Insta 3" loading="lazy">
+        <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3791150740845151715" alt="Insta 4" loading="lazy">
+        <img src="https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3601348931181282765" alt="Insta 5" loading="lazy">
+    </div>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer__container">
+            <p>&copy; 2026 Хлеб & Творчество</p>
+        </div>
+    </footer>
+    <div class="modal" id="quick-view"></div>
+    <div class="toast"></div>
+    <!-- Старый лоадер остаётся: <div class="loader">Загрузка...</div> -->
+
+    <!-- Новый встроенный скрипт для лоадера (добавьте в конец <body>) -->
+    <script>
+        // Функция для скрытия лоадера с анимацией
+        function hideLoader() {
+            const loader = document.querySelector('.loader');
+            if (loader) {
+                loader.style.opacity = '0'; // Fade out
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500); // После анимации (0.5s)
+            }
+        }
+
+        // Скрываем после DOM готов (быстрее load)
+        document.addEventListener('DOMContentLoaded', hideLoader);
+
+        // Fallback: если не сработало, спрячем через 5 сек
+        setTimeout(hideLoader, 5000);
+    </script>
+
+    <!-- Затем ваш старый <script type="module" src="js/main.js"></script> или ../js/main.js -->
+</body>
+
+</html>
